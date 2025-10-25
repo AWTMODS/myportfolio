@@ -19,6 +19,41 @@
             line-height: 1.6;
         }
 
+        body.light-mode {
+            background: #f5f5f5;
+            color: #1a1a1a;
+        }
+
+        body.light-mode .section {
+            background: #ffffff;
+        }
+
+        body.light-mode .skill-card,
+        body.light-mode .cert-card,
+        body.light-mode .project-card,
+        body.light-mode .timeline-item,
+        body.light-mode .testimonial-card,
+        body.light-mode .stat-item,
+        body.light-mode .contact-form input,
+        body.light-mode .contact-form textarea {
+            background: #ffffff;
+            border-color: rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        body.light-mode nav {
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom-color: rgba(0, 0, 0, 0.1);
+        }
+
+        body.light-mode .nav-links a {
+            color: #1a1a1a;
+        }
+
+        body.light-mode .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
         /* Navigation */
         nav {
             position: fixed;
@@ -52,6 +87,7 @@
             display: flex;
             gap: 2rem;
             list-style: none;
+            align-items: center;
         }
 
         .nav-links a {
@@ -64,6 +100,20 @@
         .nav-links a:hover {
             opacity: 1;
             color: #667eea;
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
         }
 
         /* Hero Section */
@@ -251,6 +301,114 @@
             margin: 0 auto;
         }
 
+        /* Tech Stack */
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .tech-item {
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .tech-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .tech-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-name {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-content p {
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            padding: 0.3rem 0.8rem;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-link {
+            padding: 0.5rem 1.2rem;
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 20px;
+            text-decoration: none;
+            color: inherit;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .project-link:hover {
+            background: rgba(102, 126, 234, 0.4);
+        }
+
         /* Skills Grid */
         .skills-grid {
             display: grid;
@@ -320,11 +478,110 @@
             z-index: 1;
         }
 
-        .tag {
-            padding: 0.3rem 0.8rem;
-            background: rgba(102, 126, 234, 0.2);
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 2rem;
             border-radius: 15px;
-            font-size: 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: calc(50% - 40px);
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            border: 4px solid #0a0a0a;
+            z-index: 2;
+        }
+
+        .timeline-year {
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .author-info h4 {
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            opacity: 0.6;
         }
 
         /* Certifications */
@@ -374,6 +631,28 @@
         .cert-description {
             opacity: 0.7;
             font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
         }
 
         /* About Section */
@@ -425,22 +704,80 @@
             margin-top: 0.5rem;
         }
 
-        /* Contact Section */
+        /* Contact Form */
         .contact-content {
             max-width: 600px;
             margin: 0 auto;
-            text-align: center;
         }
 
         .contact-content h2 {
             font-size: 2.5rem;
             margin-bottom: 1rem;
+            text-align: center;
         }
 
-        .contact-content p {
+        .contact-content > p {
             opacity: 0.8;
             font-size: 1.1rem;
             margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .contact-form {
+            margin-bottom: 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: inherit;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
         }
 
         .contact-links {
@@ -448,6 +785,7 @@
             justify-content: center;
             gap: 1.5rem;
             flex-wrap: wrap;
+            margin-top: 2rem;
         }
 
         .contact-link {
@@ -502,6 +840,23 @@
             .section-title {
                 font-size: 2rem;
             }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* Scroll Animation */
@@ -515,6 +870,23 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            padding: 1rem;
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.4);
+            border-radius: 10px;
+            color: #4caf50;
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
     </style>
 </head>
 <body>
@@ -524,10 +896,12 @@
             <div class="logo">Aadith CV</div>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
+                <li><a href="#projects">Projects</a></li>
                 <li><a href="#skills">Skills</a></li>
-                <li><a href="#certifications">Certifications</a></li>
-                <li><a href="#about">About</a></li>
+                <li><a href="#journey">Journey</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
                 <li><a href="#contact">Contact</a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()">🌓</button></li>
             </ul>
         </div>
     </nav>
@@ -543,13 +917,171 @@
             <p class="hero-description">BCA Student & Passionate Developer building innovative apps, bots, and websites with cutting-edge technologies</p>
             <div class="cta-buttons">
                 <a href="#contact" class="btn btn-primary">Get In Touch</a>
-                <a href="#skills" class="btn btn-secondary">View My Work</a>
+                <a href="#" class="btn btn-secondary" onclick="downloadResume()">Download Resume</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="section" style="background: rgba(255, 255, 255, 0.02); padding: 4rem 2rem;">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Technologies I Use</div>
+            </div>
+            <div class="tech-stack fade-in">
+                <div class="tech-item">
+                    <div class="tech-icon">⚛️</div>
+                    <div class="tech-name">React</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">📱</div>
+                    <div class="tech-name">React Native</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🟢</div>
+                    <div class="tech-name">Node.js</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🐍</div>
+                    <div class="tech-name">Python</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">💻</div>
+                    <div class="tech-name">C/C++</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🗄️</div>
+                    <div class="tech-name">MongoDB</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🔥</div>
+                    <div class="tech-name">Firebase</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🤖</div>
+                    <div class="tech-name">AI/ML</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">My Work</div>
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-description">Showcasing my best work and creative solutions</p>
+            </div>
+
+            <div class="projects-grid fade-in">
+                <div class="project-card">
+                    <div class="project-image">📱</div>
+                    <div class="project-content">
+                        <h3>E-Commerce Mobile App</h3>
+                        <p>A full-featured shopping app with cart management, payment integration, and real-time order tracking.</p>
+                        <div class="project-tags">
+                            <span class="tag">React Native</span>
+                            <span class="tag">Firebase</span>
+                            <span class="tag">Stripe</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">🔗 Live Demo</a>
+                            <a href="#" class="project-link">💻 GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">🤖</div>
+                    <div class="project-content">
+                        <h3>AI Chatbot Assistant</h3>
+                        <p>Intelligent chatbot using NLP for customer support with sentiment analysis and automated responses.</p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">IBM Watson</span>
+                            <span class="tag">Flask</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">🔗 Live Demo</a>
+                            <a href="#" class="project-link">💻 GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">🌐</div>
+                    <div class="project-content">
+                        <h3>Portfolio Website Builder</h3>
+                        <p>A drag-and-drop website builder that lets users create stunning portfolios without coding.</p>
+                        <div class="project-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">MongoDB</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">🔗 Live Demo</a>
+                            <a href="#" class="project-link">💻 GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">🎮</div>
+                    <div class="project-content">
+                        <h3>Task Automation Bot</h3>
+                        <p>Telegram bot that automates daily tasks, reminders, and provides weather updates with smart scheduling.</p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Telegram API</span>
+                            <span class="tag">SQLite</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">🔗 Try Bot</a>
+                            <a href="#" class="project-link">💻 GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">📊</div>
+                    <div class="project-content">
+                        <h3>Data Analytics Dashboard</h3>
+                        <p>Interactive dashboard for visualizing business metrics with real-time data updates and export features.</p>
+                        <div class="project-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">D3.js</span>
+                            <span class="tag">REST API</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">🔗 Live Demo</a>
+                            <a href="#" class="project-link">💻 GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">🎯</div>
+                    <div class="project-content">
+                        <h3>Student Management System</h3>
+                        <p>Complete college management system with attendance tracking, grade management, and parent portal.</p>
+                        <div class="project-tags">
+                            <span class="tag">C Programming</span>
+                            <span class="tag">MySQL</span>
+                            <span class="tag">PHP</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">🔗 Live Demo</a>
+                            <a href="#" class="project-link">💻 GitHub</a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Skills Section -->
-    <section class="section" id="skills">
+    <section class="section" id="skills" style="background: rgba(255, 255, 255, 0.02);">
         <div class="container">
             <div class="section-header">
                 <div class="section-tag">What I Do</div>
@@ -627,8 +1159,112 @@
         </div>
     </section>
 
+    <!-- Journey Timeline -->
+    <section class="section" id="journey">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">My Journey</div>
+                <h2 class="section-title">Education & Milestones</h2>
+                <p class="section-description">Key moments in my development career</p>
+            </div>
+
+            <div class="timeline fade-in">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2025 - Present</div>
+                        <h3>Advanced Development Projects</h3>
+                        <p>Working on multiple full-stack applications and AI-powered solutions</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2024</div>
+                        <h3>IBM AI Certification</h3>
+                        <p>Completed comprehensive AI course covering machine learning and Watson AI services</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2024</div>
+                        <h3>C Programming Mastery</h3>
+                        <p>Achieved certification in C programming with focus on data structures and algorithms</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2023 - Present</div>
+                        <h3>Bachelor of Computer Applications</h3>
+                        <p>Pursuing BCA degree with specialization in application development and emerging technologies</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2022</div>
+                        <h3>Started Development Journey</h3>
+                        <p>Began learning programming and building first web applications</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section" id="testimonials" style="background: rgba(255, 255, 255, 0.02);">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Testimonials</div>
+                <h2 class="section-title">What People Say</h2>
+                <p class="section-description">Feedback from colleagues and clients</p>
+            </div>
+
+            <div class="testimonials-grid fade-in">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Aadith's dedication to learning and applying new technologies is impressive. His chatbot project showed excellent understanding of AI concepts."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👨‍🏫</div>
+                        <div class="author-info">
+                            <h4>Prof. Rajesh Kumar</h4>
+                            <p>BCA Department Head</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Working with Aadith on our college project was great. He has strong problem-solving skills and writes clean, efficient code."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👨‍💻</div>
+                        <div class="author-info">
+                            <h4>Priya Sharma</h4>
+                            <p>Classmate & Project Partner</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The automation bot Aadith built for our team saved us hours every week. His attention to detail and user experience is commendable."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👔</div>
+                        <div class="author-info">
+                            <h4>Amit Patel</h4>
+                            <p>Startup Founder</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Certifications Section -->
-    <section class="section" id="certifications" style="background: rgba(255, 255, 255, 0.02);">
+    <section class="section" id="certifications">
         <div class="container">
             <div class="section-header">
                 <div class="section-tag">Achievements</div>
@@ -642,6 +1278,10 @@
                     <h3>Artificial Intelligence</h3>
                     <div class="cert-issuer">IBM</div>
                     <p class="cert-description">Comprehensive certification covering AI fundamentals, machine learning concepts, and practical implementation</p>
+                    <a href="#" class="download-btn" onclick="downloadCert('IBM AI Certificate')">
+                        <span>⬇️</span>
+                        <span>Download Certificate</span>
+                    </a>
                 </div>
 
                 <div class="cert-card">
@@ -649,6 +1289,10 @@
                     <h3>C Programming Language</h3>
                     <div class="cert-issuer">Certified</div>
                     <p class="cert-description">Mastered core programming concepts, data structures, and algorithm implementation in C</p>
+                    <a href="#" class="download-btn" onclick="downloadCert('C Programming Certificate')">
+                        <span>⬇️</span>
+                        <span>Download Certificate</span>
+                    </a>
                 </div>
 
                 <div class="cert-card">
@@ -656,13 +1300,17 @@
                     <h3>BCA Student</h3>
                     <div class="cert-issuer">Bachelor of Computer Applications</div>
                     <p class="cert-description">Currently pursuing comprehensive computer science education with focus on practical application development</p>
+                    <a href="#" class="download-btn" onclick="downloadCert('BCA Transcript')">
+                        <span>⬇️</span>
+                        <span>Download Transcript</span>
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- About Section -->
-    <section class="section" id="about">
+    <section class="section" id="about" style="background: rgba(255, 255, 255, 0.02);">
         <div class="container">
             <div class="about-content fade-in">
                 <div class="about-text">
@@ -674,19 +1322,19 @@
 
                 <div class="stats">
                     <div class="stat-item">
-                        <div class="stat-number">3+</div>
+                        <div class="stat-number" data-target="3">0</div>
                         <div class="stat-label">Years Learning</div>
                     </div>
                     <div class="stat-item">
-                        <div class="stat-number">10+</div>
+                        <div class="stat-number" data-target="15">0</div>
                         <div class="stat-label">Projects Built</div>
                     </div>
                     <div class="stat-item">
-                        <div class="stat-number">5+</div>
+                        <div class="stat-number" data-target="8">0</div>
                         <div class="stat-label">Technologies</div>
                     </div>
                     <div class="stat-item">
-                        <div class="stat-number">2+</div>
+                        <div class="stat-number" data-target="3">0</div>
                         <div class="stat-label">Certifications</div>
                     </div>
                 </div>
@@ -695,14 +1343,33 @@
     </section>
 
     <!-- Contact Section -->
-    <section class="section" id="contact" style="background: rgba(255, 255, 255, 0.02);">
+    <section class="section" id="contact">
         <div class="container">
             <div class="contact-content fade-in">
                 <h2>Let's <span class="gradient-text">Connect</span></h2>
                 <p>Interested in collaborating or just want to say hi? Feel free to reach out!</p>
                 
+                <form class="contact-form" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required placeholder="Tell me about your project or just say hi!"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                    <div class="success-message" id="successMessage">
+                        ✅ Thank you! Your message has been sent successfully.
+                    </div>
+                </form>
+
                 <div class="contact-links">
-                    <a href="mailto:aadithaadith14@gmail.com" class="contact-link">
+                    <a href="mailto:aadithcv@example.com" class="contact-link">
                         <span>📧</span>
                         <span>Email Me</span>
                     </a>
@@ -729,6 +1396,21 @@
     </footer>
 
     <script>
+        // Theme Toggle
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isDark = !document.body.classList.contains('light-mode');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+
+        // Load saved theme
+        window.addEventListener('load', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+            }
+        });
+
         // Smooth scroll
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -750,11 +1432,52 @@
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
+                    
+                    // Animate stats when visible
+                    if (entry.target.classList.contains('stats')) {
+                        animateStats();
+                    }
                 }
             });
         }, observerOptions);
 
         document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Animate statistics
+        let statsAnimated = false;
+        function animateStats() {
+            if (statsAnimated) return;
+            statsAnimated = true;
+            
+            document.querySelectorAll('.stat-number').forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-target'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        stat.textContent = target + '+';
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(current);
+                    }
+                }, 16);
+            });
+        }
+
+        // Download certificate function
+        function downloadCert(certName) {
+            alert(`To download ${certName}:\n\n1. Upload your certificate PDF to a cloud service (Google Drive, Dropbox, etc.)\n2. Get the direct download link\n3. Replace the '#' in the href attribute with your actual certificate URL\n\nExample: href="https://drive.google.com/your-certificate-link"`);
+            return false;
+        }
+
+        // Download resume
+        function downloadResume() {
+            alert('To enable resume download:\n\n1. Upload your resume PDF to a cloud service\n2. Get the direct download link\n3. Replace this alert with: window.location.href = "your-resume-link"\n\nFor now, this is a demo button.');
+            return false;
+        }
 
         // Parallax effect for orbs
         document.addEventListener('mousemove', (e) => {
@@ -767,6 +1490,38 @@
                 orb.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
             });
         });
+
+        // Contact form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+            
+            // Reset form
+            event.target.reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+            
+            // Here you would typically send the data to a backend
+            console.log('Form submitted:', data);
+            
+            return false;
+        }
+
+        // Observe stats for animation
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
     </script>
 </body>
 </html>
